@@ -2,9 +2,15 @@
   "name": "project-forum",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": "24.x"
+  },
+  "prisma": {
+    "schema": "prisma/schema.prisma"
+  },
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "prisma generate --schema=./prisma/schema.prisma && next build",
     "start": "next start",
     "migrate": "prisma migrate dev",
     "migrate:deploy": "prisma migrate deploy"
